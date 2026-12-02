@@ -9,6 +9,14 @@ endif()
 find_package(ament_cmake REQUIRED)
 find_package(moveit_ros_planning_interface REQUIRED)
 find_package(rclcpp REQUIRED)
+find_package(std_msgs REQUIRED)
+
+add_executable(publisher src/arm_moveit_publisher.cpp)
+ament_target_dependencies(publisher rclcpp std_msgs moveit_ros_planning_interface)
+
+install(TARGETS
+  publisher
+  DESTINATION lib/${PROJECT_NAME})
 
 if(BUILD_TESTING)
   find_package(ament_lint_auto REQUIRED)
